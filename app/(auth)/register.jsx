@@ -27,9 +27,8 @@ export default function register() {
                         contentFit="cover"
 
                     >
-                        <Form />
-                        <Text style={styles.copyRights}>Tous droits réservés 2025</Text>
-                        <Text style={styles.version}>V 0.0.0</Text>
+                        <Form  screen="register" />
+                     
                     </ImageBackground>
                 </KeyboardAvoidingView>
             </ScrollView>

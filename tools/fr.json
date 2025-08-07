@@ -1,6 +1,7 @@
 {
     "welcome": "Bienvenus", 
     "login": "Se connecter", 
+    "username":"Nom d'utilisateur",
     "opsw": "Si vous avez oublié votre", 
     "psw": "mots de passe", 
     "opsww": "veillez contacté l`administration", 

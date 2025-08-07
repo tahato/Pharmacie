@@ -11,7 +11,7 @@ import images from "../constants/images"
 // import styles from "../styles/index"
 
 
-export default function Form() {
+export default function Form({screen}) {
     const { t } = useTranslation();
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -47,17 +47,18 @@ export default function Form() {
             <Text style={styles.welcomText}>{t('welcome')}</Text>
             <View style={styles.logform}>
                 <View style={styles.formField}>
-                    <Text style={styles.label}>{t('email')}</Text>
+                    <Text style={styles.label}>{t('username')}</Text>
                     <TextInput className="text-black bg-white"
-                        keyboardType='email'
+                        // keyboardType='email'
                         value={email}
                         style={[styles.input, error && { borderColor: 'red' }]}
                         onChangeText={e => setEmail(e)}
 
                     />
                 </View>
+             
                 <View style={styles.formField}>
-                    <Text style={styles.label}>{t('psw')}</Text>
+                    <Text style={styles.label}>{t('password')}</Text>
                     <TextInput 
                         style={[styles.input, error && { borderColor: 'red' }]}
                         value={password}
@@ -70,22 +71,31 @@ export default function Form() {
                        <FontAwesome5 name={showPassword ?'eye-slash': 'eye'}/>
                     </TouchableOpacity>
                 </View>
+                {
+                    screen=="register" &&(
+
                 <View style={styles.formField}>
-                    <Text style={styles.label}>{t('code')}</Text>
-                    <TextInput className="text-black bg-white"
+                    <Text style={styles.label}>{t('confirm password')}</Text>
+                    <TextInput 
                         style={[styles.input, error && { borderColor: 'red' }]}
-                        value={code}
-                        onChangeText={(code) => {
-                            setCode(code);
-                        }}
+                        value={password}
+                        onChangeText={e => setPassword(e)}
+                        secureTextEntry={!showPassword}
                     />
+                    <TouchableOpacity 
+                    className="absolute  p-2"
+                        onPress={() => setShowPassword(!showPassword)} >
+                       <FontAwesome5 name={showPassword ?'eye-slash': 'eye'}/>
+                    </TouchableOpacity>
                 </View>
+                    )
+                }
             </View>
             <TouchableOpacity activeOpacity={0.9} style={styles.btnConnect} onPress={handleLogin} >
                 <Text style={styles.btnText}>{t('login')}</Text>
             </TouchableOpacity>
             <Text style={styles.bottomText}>
-                {t('opsw')} <Text style={{ color: "black"}}>{t('psw')}</Text>, {t('opsww')}
+            <Text style={{ color: "blue"}} onPress={()=>{router.replace(screen=="register" ?'login':'register')}}>{   screen=="register" ? 'Already have an account? Sign-in':"Didn't have an account? Register"}</Text>
             </Text>
         </View>
 
@@ -153,13 +163,13 @@ const styles = StyleSheet.create({
 
         width: "100%",
         padding: 10,
-        // backgroundColor: colors.mainGolden,
+        backgroundColor:"lightblue",
         borderRadius: 5,
     },
     btnText: {
-        // color: colors.mainBlack,
-        fontSize: 14,
-        // fontFamily: fonts.mainFont,
+        color: 'black',
+        fontSize: 16,
+        fontFamily: 'Jura-bold',
         textAlign: 'center'
     },
     bottomText: {

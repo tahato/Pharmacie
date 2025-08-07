@@ -1,6 +1,7 @@
 {
     "welcome": "Welcome", 
     "login" : " log in", 
+    "username":"Username",
     "opsw": "If you have forgotten your", 
     "psw": "password", 
     "opsww": "please contact the administration", 
