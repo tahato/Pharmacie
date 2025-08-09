@@ -4,6 +4,8 @@
     "username":"Nom d'utilisateur",
     "opsw": "Si vous avez oublié votre", 
     "psw": "mots de passe", 
+    "Cpsw":"Confirmer", 
+
     "opsww": "veillez contacté l`administration", 
     "back": "Retour", 
     "Module-details": "Détails Matière", 

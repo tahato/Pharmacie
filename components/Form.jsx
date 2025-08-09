@@ -58,7 +58,7 @@ export default function Form({screen}) {
                 </View>
              
                 <View style={styles.formField}>
-                    <Text style={styles.label}>{t('password')}</Text>
+                    <Text style={styles.label}>{t('psw')}</Text>
                     <TextInput 
                         style={[styles.input, error && { borderColor: 'red' }]}
                         value={password}
@@ -75,7 +75,7 @@ export default function Form({screen}) {
                     screen=="register" &&(
 
                 <View style={styles.formField}>
-                    <Text style={styles.label}>{t('confirm password')}</Text>
+                    <Text style={styles.label}>{t('Cpsw')}</Text>
                     <TextInput 
                         style={[styles.input, error && { borderColor: 'red' }]}
                         value={password}
@@ -92,7 +92,7 @@ export default function Form({screen}) {
                 }
             </View>
             <TouchableOpacity activeOpacity={0.9} style={styles.btnConnect} onPress={handleLogin} >
-                <Text style={styles.btnText}>{t('login')}</Text>
+                <Text style={styles.btnText}>{screen=='register'? t('register'): t('login')}</Text>
             </TouchableOpacity>
             <Text style={styles.bottomText}>
             <Text style={{ color: "blue"}} onPress={()=>{router.replace(screen=="register" ?'login':'register')}}>{   screen=="register" ? 'Already have an account? Sign-in':"Didn't have an account? Register"}</Text>

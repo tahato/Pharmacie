@@ -2,7 +2,6 @@ import i18next from "i18next";
 
 import en from "./en.json";
 import fr from "./fr.json";
-import { getItem } from "./AsyncStorage";
 import { initReactI18next } from "react-i18next";
 
 export const languageResources = {
