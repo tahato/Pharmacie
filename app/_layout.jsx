@@ -21,15 +21,16 @@ export default function RootLayout() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
-        <Stack.Screen name="addProduct" options={() => ({
-          headerTitle: "Ajouter Produit",
-          headerTintColor: 'blue'
-        })
-        } />
+       
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="(auth)" options={{ headerShown: false }} />
         <Stack.Screen name="Mdt" options={() => ({
           headerTitle: "",
+          headerTintColor: 'blue'
+        })
+        } />
+         <Stack.Screen name="addProduct" options={() => ({
+          headerTitle: "Ajouter Produit",
           headerTintColor: 'blue'
         })
         } />
